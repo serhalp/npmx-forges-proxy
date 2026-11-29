@@ -15,6 +15,14 @@ Set in the Netlify site's environment variables:
 - `FORGES_PROXY_PUBLIC=1`: public, read-only mode.
 - `FORGES_GITHUB_TOKEN`: a token from a GitHub service account that can only read public
   repositories, for higher rate limits. Mark it as secret.
+- `FORGES_SOURCEHUT_TOKEN`: a SourceHut personal access token, required because SourceHut has no
+  anonymous API. Use an account with no private repos or trackers, and grant only these read-only
+  grants: `PROFILE`, `REPOSITORIES`, and `OBJECTS` on git.sr.ht; `PROFILE`, `TRACKERS`, `TICKETS`,
+  and `EVENTS` on todo.sr.ht; `PROFILE`, `LISTS`, `EMAILS`, and `PATCHES` on lists.sr.ht; and
+  `PROFILE`, `JOBS`, and `LOGS` on builds.sr.ht. It expires after a year. Mark it as secret.
+- `FORGES_TANGLED_ENABLED=1`: serves Tangled anonymously. Tangled reads reach caller-chosen hosts,
+  so it's important to pass `guardedFetch` from `@forges-proxy/server/node` as `fetch` in
+  `netlify/server/index.ts` to avoid Server-Side Request Forgery (SSRF) gaps.
 
 Forges without credentials that allow anonymous reads are enabled with their defaults. See
 [Configure](https://github.com/serhalp/forges-proxy#configure) for other `FORGES_*` variables.
