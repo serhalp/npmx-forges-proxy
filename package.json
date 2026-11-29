@@ -1,13 +1,31 @@
 {
-  "name": "@forges-proxy/demo-netlify-server",
+  "name": "npmx-forges-proxy",
   "private": true,
   "type": "module",
   "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@forges-proxy/server": "^0.1.0-alpha.0",
+    "@forges-proxy/server": "0.1.0-alpha.5",
     "@netlify/cache": "4.2.1",
     "evlog": "2.35.1"
+  },
+  "devDependencies": {
+    "oxfmt": "0.80.0",
+    "typescript": "7.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.15.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.11.1",
+      "onFail": "download"
+    }
   }
 }
