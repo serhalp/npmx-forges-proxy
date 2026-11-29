@@ -1,6 +1,7 @@
 {
   "name": "npmx-forges-proxy",
   "private": true,
+  "description": "forges-proxy instance serving git forge data to npmx.dev",
   "type": "module",
   "scripts": {
     "format": "oxfmt",

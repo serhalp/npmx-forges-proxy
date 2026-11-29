@@ -1,28 +1,34 @@
-# forges-proxy on Netlify Server
+# npmx-forges-proxy
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/serhalp/forges-proxy&create_from_path=demos/netlify-server#FORGES_PROXY_PUBLIC=1)
+The [forges-proxy](https://github.com/serhalp/forges-proxy) instance that serves git forge data
+(repos, releases, contributors, and so on) to [npmx.dev](https://npmx.dev). It's a public, read-only
+instance running on [Netlify Server](https://docs.netlify.com/build/server/), with responses cached
+in Netlify's durable CDN cache.
 
-Live public read-only instance: <https://forges-proxy-server-demo.netlify.app/>
-([`/_docs`](https://forges-proxy-server-demo.netlify.app/_docs)).
+Live at <https://npmx-forges-proxy.netlify.app/>
+([`/_docs`](https://npmx-forges-proxy.netlify.app/_docs)).
 
-Runs the same setup as the [Netlify Functions demo](../netlify-serverless) (durable CDN caching,
-webhook cache-tag purging, [evlog](https://evlog.dev) logging, and anonymous forge defaults) on a
-long-lived Node.js server using [Netlify Server](https://docs.netlify.com/build/server/) (Early
-Access). Requires a credit-based Netlify plan and Node.js 24+ (configured via `.node-version`). Each
-client (by IP) is limited to 600 requests a minute (`rateLimit` in the server's `config`); over
-that, Netlify answers `429`.
+## Configuration
 
-## Deploy your own
+Set in the Netlify site's environment variables:
 
-Clicking **Deploy to Netlify** clones this directory into a new repository and prompts for
-environment variables:
+- `FORGES_PROXY_PUBLIC=1`: public, read-only mode.
+- `FORGES_GITHUB_TOKEN`: a token from a GitHub service account that can only read public
+  repositories, for higher rate limits. Mark it as secret.
 
-- `FORGES_PROXY_PUBLIC=1` for a public, read-only instance. For a private instance, leave this blank
-  and set `FORGES_PROXY_SECRET` after deploying; callers must then pass
-  `Authorization: Bearer <secret>`.
-- `FORGES_GITHUB_TOKEN` (optional) for higher GitHub rate limits. On a public instance, use a token
-  scoped only to public repositories.
+Forges without credentials that allow anonymous reads are enabled with their defaults. See
+[Configure](https://github.com/serhalp/forges-proxy#configure) for other `FORGES_*` variables.
 
-Configure other forges with `FORGES_<KIND>_*` variables (see
-[Configure](../../README.md#configure)). To purge cached reads on repository changes and process
-webhook events, see [Webhooks](../../README.md#webhooks).
+Netlify Server requires a credit-based plan. The Node.js version Netlify runs is set in
+`.node-version`.
+
+## Development
+
+```sh
+pnpm install
+pnpm typecheck
+pnpm format
+```
+
+The server is [`@forges-proxy/server`](https://npmx.dev/package/@forges-proxy/server), configured in
+`netlify/server/index.ts`. Renovate keeps it up to date.
