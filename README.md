@@ -30,6 +30,15 @@ Forges without credentials that allow anonymous reads are enabled with their def
 Netlify Server requires a credit-based plan. The Node.js version Netlify runs is set in
 `.node-version`.
 
+## Caching
+
+Responses are cached in Netlify's durable CDN cache for 6 hours, then revalidate in the background
+on the next request (Stale-While-Revalidate). When the CDN revalidates, upstream requests send
+`If-None-Match` with the last `ETag`, stored for 2 days in the
+[Cache API](https://docs.netlify.com/build/caching/cache-api/), so unchanged GitHub data comes back
+as a `304` that doesn't count against the rate limit. This is an important aspect of what makes this
+scalable.
+
 ## Development
 
 ```sh
