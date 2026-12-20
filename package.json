@@ -15,7 +15,7 @@
     "evlog": "2.35.1"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "oxfmt": "0.80.0",
     "typescript": "7.0.2"
   },
