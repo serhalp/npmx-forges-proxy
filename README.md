@@ -36,8 +36,8 @@ Responses are cached in Netlify's durable CDN cache for 6 hours, then revalidate
 on the next request (Stale-While-Revalidate). When the CDN revalidates, upstream requests send
 `If-None-Match` with the last `ETag`, stored for 2 days in the
 [Cache API](https://docs.netlify.com/build/caching/cache-api/), so unchanged GitHub data comes back
-as a `304` that doesn't count against the rate limit. This is an important aspect of what makes this
-scalable.
+as a `304` that doesn't count against the rate limit. Entries are renewed while they're in use, but
+each deploy starts with an empty store. This is an important aspect of what makes this scalable.
 
 ## Development
 

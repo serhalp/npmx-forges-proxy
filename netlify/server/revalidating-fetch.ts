@@ -11,13 +11,15 @@ export interface ResponseStore {
 /** Keep entries well past the CDN's TTL, so a CDN revalidation can still send `If-None-Match`. */
 const RETENTION_SECONDS = 2 * 24 * 60 * 60
 const ETAG_HEADER = "x-upstream-etag"
+const STORED_AT_HEADER = "x-stored-at"
 // Headers forges reads from a body response; a `304` carries fresh rate-limit headers itself.
 const BODY_HEADERS = ["content-type", "link"]
 
 /**
  * Wraps `fetch` so repeat upstream GETs send `If-None-Match` with the last stored `ETag`. GitHub
  * doesn't count an authenticated `304` against the primary rate limit. A `304` is answered with
- * the stored body as a `200`, so forges never sees it.
+ * the stored body as a `200`, so forges never sees it. An entry still in use past half its retention
+ * is stored again on its next `304`, so data that never changes doesn't expire.
  */
 export function revalidatingFetch(
   store: () => Promise<ResponseStore>,
@@ -58,7 +60,12 @@ export function revalidatingFetch(
         if (value !== null) responseHeaders.set(name, value)
       }
       responseHeaders.delete("content-length")
-      return new Response(cached.body, { status: 200, headers: responseHeaders })
+      if (!cache || !isHalfSpent(cached)) {
+        return new Response(cached.body, { status: 200, headers: responseHeaders })
+      }
+      const body = await cached.text()
+      await cache.put(key, entry(body, etag, cached.headers)).catch(swallow)
+      return new Response(body, { status: 200, headers: responseHeaders })
     }
 
     const upstreamEtag = response.headers.get("etag")
@@ -72,16 +79,7 @@ export function revalidatingFetch(
       return response
     }
     const body = await response.text()
-    const stored = new Headers({
-      // The Cache API only stores `public` responses with a `max-age`.
-      "cache-control": `public, max-age=${RETENTION_SECONDS}`,
-      [ETAG_HEADER]: upstreamEtag,
-    })
-    for (const name of BODY_HEADERS) {
-      const value = response.headers.get(name)
-      if (value !== null) stored.set(name, value)
-    }
-    await cache.put(key, new Response(body, { headers: stored })).catch(swallow)
+    await cache.put(key, entry(body, upstreamEtag, response.headers)).catch(swallow)
     // `fetch` already decoded the body, so drop the encoding headers that described it.
     const responseHeaders = new Headers(response.headers)
     responseHeaders.delete("content-encoding")
@@ -92,6 +90,26 @@ export function revalidatingFetch(
       headers: responseHeaders,
     })
   }
+}
+
+function entry(body: string, etag: string, from: Headers): Response {
+  const headers = new Headers({
+    // The Cache API only stores `public` responses with a `max-age`.
+    "cache-control": `public, max-age=${RETENTION_SECONDS}`,
+    [ETAG_HEADER]: etag,
+    [STORED_AT_HEADER]: String(Date.now()),
+  })
+  for (const name of BODY_HEADERS) {
+    const value = from.get(name)
+    if (value !== null) headers.set(name, value)
+  }
+  return new Response(body, { headers })
+}
+
+/** Also true for entries stored before `STORED_AT_HEADER` existed. */
+function isHalfSpent(cached: Response): boolean {
+  const storedAt = Number(cached.headers.get(STORED_AT_HEADER))
+  return Date.now() - storedAt > (RETENTION_SECONDS * 1000) / 2
 }
 
 // Forges vary `Accept` per verb (e.g. raw file contents), and so does the response.
