@@ -39,6 +39,15 @@ on the next request (Stale-While-Revalidate). When the CDN revalidates, upstream
 as a `304` that doesn't count against the rate limit. This is an important aspect of what makes this
 scalable.
 
+Only the `args` and `raw` query parameters are part of the CDN cache key.
+
+## Routes
+
+This instance serves only `repos.get`, `repos.contributors`, `releases.get`, `releases.getByTag`,
+`releases.latest`, and `releases.list`. Everything else answers `501`, though `/_meta` and
+`/openapi.json` still list it. To serve another read, add it to `SERVED` in
+`netlify/server/index.ts` once you know how much data one request can return.
+
 ## Development
 
 ```sh
