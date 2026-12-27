@@ -20,9 +20,10 @@ Set in the Netlify site's environment variables:
   grants: `PROFILE`, `REPOSITORIES`, and `OBJECTS` on git.sr.ht; `PROFILE`, `TRACKERS`, `TICKETS`,
   and `EVENTS` on todo.sr.ht; `PROFILE`, `LISTS`, `EMAILS`, and `PATCHES` on lists.sr.ht; and
   `PROFILE`, `JOBS`, and `LOGS` on builds.sr.ht. It expires after a year. Mark it as secret.
-- `FORGES_TANGLED_ENABLED=1`: serves Tangled anonymously. Tangled reads reach caller-chosen hosts,
-  so it's important to pass `guardedFetch` from `@forges-proxy/server/node` as `fetch` in
-  `netlify/server/index.ts` to avoid Server-Side Request Forgery (SSRF) gaps.
+- `FORGES_TANGLED_ENABLED`: leave unset. Tangled reads reach caller-chosen hosts, which needs an
+  egress guard this instance doesn't have yet.
+- `FORGES_GITEE_ENABLED=0`: turn off Gitee until this instance runs the next `@forges-proxy/server`
+  release.
 
 Forges without credentials that allow anonymous reads are enabled with their defaults. See
 [Configure](https://github.com/serhalp/forges-proxy#configure) for other `FORGES_*` variables.
