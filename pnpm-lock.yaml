@@ -192,8 +192,8 @@ importers:
         specifier: 4.2.5
         version: 4.2.5
       evlog:
-        specifier: 2.35.1
-        version: 2.35.1
+        specifier: 2.41.0
+        version: 2.41.0(h3@2.0.8)
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -476,31 +476,30 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  evlog@2.35.1:
-    resolution: {integrity: sha512-/iA9tkG1O0O9YOHKHi6K5b7bNC53yrhBDTZ2wqMymHsj3+QhxFOsn5kP12ngPxNwUESSll5lkvU+bYVPaV0tgQ==}
+  evlog@2.41.0:
+    resolution: {integrity: sha512-gCx+CFfDTQRYVamseLOSQyWWRGZ01p9nI7Lrh9BF2CcsCZINaX6BGN/vIsCUM94ojKLO/qT+JrAKQRUZkHPq1w==}
     engines: {node: '>=18.0.0'}
     hasBin: true
     peerDependencies:
-      '@nestjs/common': '>=11.2.8'
-      '@nestjs/core': '>=11.2.8'
-      '@nuxt/kit': ^4.6.3
-      '@orpc/server': '>=1.16.1'
+      '@nestjs/common': '>=11.0.0'
+      '@nestjs/core': '>=11.0.0'
+      '@nuxt/kit': ^4.0.0 || ^5.0.0-0
+      '@orpc/server': '>=1.0.0'
       '@tanstack/start-client-core': ^1.170.39
-      ai: '>=6.0.168 <8.0.0'
-      effect: ^4.1.1
-      elysia: '>=1.4.30'
+      ai: '>=6.0.0 <8.0.0'
+      effect: ^4.0.0
+      elysia: '>=1.2.0 || ^2.0.0-0'
       eve: '>=0.30.0'
-      express: '>=5.3.0'
-      fastify: '>=5.12.7'
-      h3: ^1.15.11
-      hono: '>=4.13.14'
-      next: '>=16.4.3'
-      nitro: '>=3.0.260311-beta <4.0.0-0 || >=3.0.261029-rc <4.0.0-0'
-      nitropack: ^2.13.5
-      ofetch: ^1.5.1
-      react: '>=19.3.1'
-      react-router: '>=7.18.5'
-      vite: ^7.0.0 || ^8.0.0
+      express: '>=4.18.0 || >=5.0.0'
+      fastify: '>=5.0.0'
+      h3: ^1.15.11 || ^2.0.0
+      hono: '>=4.0.0'
+      next: '>=15.0.0'
+      nitro: '>=3.0.0-0 <4.0.0-0 || >=3.0.260311-beta <4.0.0-0 || >=3.0.261029-rc <4.0.0-0 || >=3.0.261103-rc <4.0.0-0'
+      nitropack: ^2.13.6
+      react: '>=18.0.0 || >=19.0.0'
+      react-router: '>=7.9.0'
+      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
       '@nestjs/common':
         optional: true
@@ -533,8 +532,6 @@ packages:
       nitro:
         optional: true
       nitropack:
-        optional: true
-      ofetch:
         optional: true
       react:
         optional: true
@@ -872,7 +869,9 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  evlog@2.35.1: {}
+  evlog@2.41.0(h3@2.0.8):
+    optionalDependencies:
+      h3: 2.0.8
 
   forges@0.4.1: {}
 
