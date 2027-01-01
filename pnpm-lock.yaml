@@ -192,8 +192,8 @@ importers:
         specifier: 4.2.5
         version: 4.2.5
       evlog:
-        specifier: 2.41.0
-        version: 2.41.0(h3@2.0.8)
+        specifier: 2.42.0
+        version: 2.42.0(h3@2.0.8)
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -476,8 +476,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  evlog@2.41.0:
-    resolution: {integrity: sha512-gCx+CFfDTQRYVamseLOSQyWWRGZ01p9nI7Lrh9BF2CcsCZINaX6BGN/vIsCUM94ojKLO/qT+JrAKQRUZkHPq1w==}
+  evlog@2.42.0:
+    resolution: {integrity: sha512-ee32C52gXlU6QETydqVeO/ulL4oZnpbpEvQvM5zu5EIBdssGYNfnqw4TcX5pu4Pyfs8JSA/5xdNBut8M27rMMw==}
     engines: {node: '>=18.0.0'}
     hasBin: true
     peerDependencies:
@@ -869,7 +869,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  evlog@2.41.0(h3@2.0.8):
+  evlog@2.42.0(h3@2.0.8):
     optionalDependencies:
       h3: 2.0.8
 
